@@ -1,24 +1,24 @@
-import { zodResolver } from '@hookform/resolvers/zod'
-import { LockKeyhole, LogIn, Network, ShieldCheck } from 'lucide-react'
-import { useForm } from 'react-hook-form'
-import { useLocation, useNavigate } from 'react-router-dom'
-import { toast } from 'sonner'
+import { zodResolver } from '@hookform/resolvers/zod';
+import { LockKeyhole, LogIn, Network, ShieldCheck } from 'lucide-react';
+import { useForm } from 'react-hook-form';
+import { useLocation, useNavigate } from 'react-router-dom';
+import { toast } from 'sonner';
 
-import { superAdminCredentials } from '../constants'
-import { authService } from '../services/authService'
-import { useAuthStore } from '../store/useAuthStore'
-import { loginFormSchema, type LoginFormSchema } from '../validation'
+import { superAdminCredentials } from '../constants';
+import { authService } from '../services/authService';
+import { useAuthStore } from '../store/useAuthStore';
+import { loginFormSchema, type LoginFormSchema } from '../validation';
 
 type RedirectState = {
   from?: {
-    pathname?: string
-  }
-}
+    pathname?: string;
+  };
+};
 
 export default function LoginPage() {
-  const navigate = useNavigate()
-  const location = useLocation()
-  const setSession = useAuthStore((state) => state.setSession)
+  const navigate = useNavigate();
+  const location = useLocation();
+  const setSession = useAuthStore((state) => state.setSession);
 
   const {
     register,
@@ -27,25 +27,36 @@ export default function LoginPage() {
   } = useForm<LoginFormSchema>({
     resolver: zodResolver(loginFormSchema),
     defaultValues: {
-      email: superAdminCredentials.email,
-      password: superAdminCredentials.password,
+      email: '',
+      password: '',
     },
-  })
+  });
 
   const onSubmit = async (values: LoginFormSchema) => {
     try {
-      const authSession = await authService.login(values)
-      setSession(authSession)
-      toast.success('Super Admin login successful.')
+      const authSession = await authService.login(values);
+      console.log('authSession', authSession);
 
-      const nextPath = (location.state as RedirectState | null)?.from?.pathname || '/'
-
-      navigate(nextPath, { replace: true })
-    } catch {
-      toast.error('Invalid credentials. Use the Super Admin login shown below.')
+      setSession(authSession);
+      toast.success('Login successful.');
+    // Then navigate based on role
+    switch (authSession.user.role) {
+      case 'SUPER_ADMIN':
+        navigate('/');
+        break;
+    case 'MANAGER':
+  console.log("manager detected")
+  setTimeout(() => {
+    navigate('/hello-world')
+  }, 100)
+  break
+      default:
+        navigate('/', { replace: true });
     }
-  }
-
+    } catch (error: any) {
+      toast.error(error.message || 'Invalid credentials');
+    }
+  };
   return (
     <div className="min-h-screen bg-[var(--color-app-bg)] px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto grid min-h-[calc(100vh-4rem)] max-w-7xl items-center gap-8 lg:grid-cols-[1.05fr_0.95fr]">
@@ -61,8 +72,8 @@ export default function LoginPage() {
               Relationship Department Control Center
             </h1>
             <p className="mt-5 text-sm leading-8 text-white/82">
-              Sign in as Super Admin to access the ERP dashboard, clients, contracts,
-              invoices, reports, templates, calendar, and role management modules.
+              Sign in as Super Admin to access the ERP dashboard, clients, contracts, invoices,
+              reports, templates, calendar, and role management modules.
             </p>
 
             <div className="mt-10 grid gap-4">
@@ -81,8 +92,8 @@ export default function LoginPage() {
                   <p className="text-sm font-extrabold">Frontend Authentication</p>
                 </div>
                 <p className="mt-2 text-sm text-white/78">
-                  This login is frontend-only for now and will later be replaced by your
-                  Node.js / Express authentication API and database-backed sessions.
+                  This login is frontend-only for now and will later be replaced by your Node.js /
+                  Express authentication API and database-backed sessions.
                 </p>
               </div>
             </div>
@@ -121,12 +132,7 @@ export default function LoginPage() {
                 <label className="erp-form-label" htmlFor="email">
                   Email
                 </label>
-                <input
-                  id="email"
-                  type="email"
-                  className="erp-form-input"
-                  {...register('email')}
-                />
+                <input id="email" type="email" className="erp-form-input" {...register('email')} />
                 {errors.email ? <p className="erp-form-error">{errors.email.message}</p> : null}
               </div>
 
@@ -158,5 +164,5 @@ export default function LoginPage() {
         </section>
       </div>
     </div>
-  )
+  );
 }

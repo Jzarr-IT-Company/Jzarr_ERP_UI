@@ -1,4 +1,4 @@
-export type AuthUserRole = 'Super Admin'
+export type AuthUserRole = 'SUPER_ADMIN' | 'MANAGER' | "SUB_ADMIN"
 
 export type AuthUser = {
   id: string
@@ -15,5 +15,6 @@ export type AuthSession = {
 
 export type LoginCredentials = {
   email: string
-  password: string
+  password: string,
+  
 }

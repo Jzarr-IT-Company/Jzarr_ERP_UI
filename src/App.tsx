@@ -16,6 +16,7 @@ import InvoiceFormPage from './modules/invoices/pages/InvoiceFormPage'
 import InvoicesListPage from './modules/invoices/pages/InvoicesListPage'
 import DashboardPage from './pages/DashboardPage'
 import ModuleWorkspacePage from './pages/ModuleWorkspacePage'
+import Helloworld from './pages/Helloworld'
 
 function App() {
   return (
@@ -52,7 +53,7 @@ function App() {
             <Route path="*" element={<Navigate replace to="/" />} />
           </Route>
         </Route>
-
+              <Route path='/hello-world' element={<Helloworld/>} />
         <Route path="*" element={<Navigate replace to="/login" />} />
       </Routes>
     </BrowserRouter>

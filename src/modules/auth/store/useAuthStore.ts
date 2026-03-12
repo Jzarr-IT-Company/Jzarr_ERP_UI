@@ -1,6 +1,5 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
-
 import type { AuthSession } from '../types'
 
 type AuthState = {
@@ -13,7 +12,13 @@ export const useAuthStore = create<AuthState>()(
   persist(
     (set) => ({
       session: null,
-      setSession: (session) => set({ session }),
+      setSession: (session) =>
+        set({
+          session: {
+            ...session,
+            token: `Bearer ${session.token}`, 
+          },
+        }),
       logout: () => set({ session: null }),
     }),
     {
