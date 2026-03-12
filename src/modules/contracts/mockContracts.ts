@@ -1,0 +1,250 @@
+import type { Contract } from './types'
+
+export const initialContracts: Contract[] = [
+  {
+    id: 'ct-1',
+    code: 'CT-2105',
+    clientId: '1',
+    clientName: 'Blue Orbit Logistics',
+    contractType: 'Annual Retainer',
+    owner: 'Syed Haseeb',
+    status: 'Active',
+    billingStatus: 'Partial',
+    priority: 'High',
+    startDate: '2026-03-03',
+    endDate: '2027-03-02',
+    totalValue: 1200000,
+    paidAmount: 775000,
+    description:
+      'Relationship retainer covering account management, commercial coordination, and executive reporting for a strategic logistics client.',
+    scopeSummary:
+      'Ongoing relationship support, monthly reporting, quarterly reviews, invoice follow-up, and service alignment with the procurement team.',
+    deliverables: [
+      'Monthly executive account summary',
+      'Quarterly relationship review',
+      'Invoice follow-up and collection support',
+      'Renewal planning and commercial coordination',
+    ],
+    milestones: [
+      {
+        id: 'ms-1',
+        title: 'Kickoff alignment complete',
+        dueDate: '2026-03-05',
+        status: 'Complete',
+        owner: 'Syed Haseeb',
+      },
+      {
+        id: 'ms-2',
+        title: 'April service review',
+        dueDate: '2026-04-07',
+        status: 'Pending',
+        owner: 'Syed Haseeb',
+      },
+      {
+        id: 'ms-3',
+        title: 'Quarterly business review',
+        dueDate: '2026-06-15',
+        status: 'Pending',
+        owner: 'Syed Haseeb',
+      },
+    ],
+    activities: [
+      {
+        id: 'act-1',
+        title: 'Contract renewed',
+        description: 'Annual retainer signed and logged for the new cycle.',
+        happenedAt: '2026-03-11T14:00:00',
+        by: 'Syed Haseeb',
+      },
+      {
+        id: 'act-2',
+        title: 'Invoice issued',
+        description: 'First cycle invoice created and sent to finance contact.',
+        happenedAt: '2026-03-10T11:30:00',
+        by: 'Finance Controller',
+      },
+    ],
+  },
+  {
+    id: 'ct-2',
+    code: 'CT-2101',
+    clientId: '2',
+    clientName: 'Atlas Retail Group',
+    contractType: 'Campaign Project',
+    owner: 'Areeba Khalid',
+    status: 'Pending',
+    billingStatus: 'Unpaid',
+    priority: 'High',
+    startDate: '2026-03-14',
+    endDate: '2026-06-14',
+    totalValue: 860000,
+    paidAmount: 0,
+    description:
+      'Campaign-focused contract for coordinated retail rollout and relationship support during launch phase.',
+    scopeSummary:
+      'Campaign scheduling, stakeholder coordination, reporting, launch tracking, and post-launch review with the retail team.',
+    deliverables: [
+      'Launch calendar alignment',
+      'Weekly campaign performance summary',
+      'Stakeholder check-in cadence',
+    ],
+    milestones: [
+      {
+        id: 'ms-4',
+        title: 'Final scope approval',
+        dueDate: '2026-03-15',
+        status: 'Pending',
+        owner: 'Areeba Khalid',
+      },
+      {
+        id: 'ms-5',
+        title: 'Launch readiness review',
+        dueDate: '2026-03-20',
+        status: 'At Risk',
+        owner: 'Areeba Khalid',
+      },
+    ],
+    activities: [
+      {
+        id: 'act-3',
+        title: 'Proposal shared',
+        description: 'Campaign proposal and commercials shared with the client.',
+        happenedAt: '2026-03-10T10:00:00',
+        by: 'Areeba Khalid',
+      },
+    ],
+  },
+  {
+    id: 'ct-3',
+    code: 'CT-2094',
+    clientId: '3',
+    clientName: 'Prime Civic Works',
+    contractType: 'Consulting Scope',
+    owner: 'Asad Javed',
+    status: 'Review',
+    billingStatus: 'Partial',
+    priority: 'Medium',
+    startDate: '2026-02-27',
+    endDate: '2026-05-30',
+    totalValue: 540000,
+    paidAmount: 375000,
+    description:
+      'Consulting engagement focused on relationship stabilization, service reviews, and overdue recovery with stakeholder alignment.',
+    scopeSummary:
+      'Review active commitments, resolve billing friction, redefine milestones, and stabilize communication with operations leadership.',
+    deliverables: [
+      'Scope revision proposal',
+      'Recovery action plan',
+      'Bi-weekly review notes',
+    ],
+    milestones: [
+      {
+        id: 'ms-6',
+        title: 'Recovery meeting complete',
+        dueDate: '2026-03-10',
+        status: 'Complete',
+        owner: 'Asad Javed',
+      },
+      {
+        id: 'ms-7',
+        title: 'Revised scope sign-off',
+        dueDate: '2026-03-19',
+        status: 'Pending',
+        owner: 'Asad Javed',
+      },
+    ],
+    activities: [
+      {
+        id: 'act-4',
+        title: 'Recovery call completed',
+        description: 'Payment restructuring and scope changes reviewed with the client.',
+        happenedAt: '2026-03-10T11:00:00',
+        by: 'Asad Javed',
+      },
+    ],
+  },
+  {
+    id: 'ct-4',
+    code: 'CT-2088',
+    clientId: '4',
+    clientName: 'Nexa Food Industries',
+    contractType: 'Service Contract',
+    owner: 'Maham Tariq',
+    status: 'Active',
+    billingStatus: 'Paid',
+    priority: 'Medium',
+    startDate: '2026-02-16',
+    endDate: '2026-12-31',
+    totalValue: 980000,
+    paidAmount: 980000,
+    description:
+      'Full-year relationship support for procurement alignment, reporting, and commercial issue management.',
+    scopeSummary:
+      'Relationship coordination, service governance, issue management, and recurring reporting support across the annual service term.',
+    deliverables: [
+      'Monthly governance summary',
+      'Quarterly executive review',
+      'Annual renewal recommendation',
+    ],
+    milestones: [
+      {
+        id: 'ms-8',
+        title: 'Q1 review pack',
+        dueDate: '2026-03-31',
+        status: 'Pending',
+        owner: 'Maham Tariq',
+      },
+    ],
+    activities: [
+      {
+        id: 'act-5',
+        title: 'Payment cleared',
+        description: 'Invoice settlement confirmed for the active service cycle.',
+        happenedAt: '2026-03-06T09:40:00',
+        by: 'Finance Controller',
+      },
+    ],
+  },
+  {
+    id: 'ct-5',
+    code: 'CT-2081',
+    clientId: '5',
+    clientName: 'Kashan Medical Supply',
+    contractType: 'Proposal Draft',
+    owner: 'Hina Waqar',
+    status: 'Draft',
+    billingStatus: 'Unpaid',
+    priority: 'Low',
+    startDate: '2026-03-12',
+    endDate: '2026-04-30',
+    totalValue: 120000,
+    paidAmount: 0,
+    description:
+      'Draft commercial proposal for early-stage client onboarding and service scope alignment.',
+    scopeSummary:
+      'Define initial account onboarding, communication workflow, and proposed relationship deliverables.',
+    deliverables: [
+      'Initial proposal pack',
+      'Commercial summary',
+      'Document checklist',
+    ],
+    milestones: [
+      {
+        id: 'ms-9',
+        title: 'Pricing approval',
+        dueDate: '2026-03-16',
+        status: 'Pending',
+        owner: 'Hina Waqar',
+      },
+    ],
+    activities: [
+      {
+        id: 'act-6',
+        title: 'Draft created',
+        description: 'Proposal shell created for internal review.',
+        happenedAt: '2026-03-08T10:20:00',
+        by: 'Hina Waqar',
+      },
+    ],
+  },
+]

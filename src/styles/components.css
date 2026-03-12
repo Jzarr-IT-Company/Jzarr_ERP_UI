@@ -1,0 +1,172 @@
+.erp-gradient-brand {
+  background: var(--gradient-brand);
+}
+
+.erp-gradient-success {
+  background: var(--gradient-success);
+}
+
+.erp-gradient-info {
+  background: var(--gradient-info);
+}
+
+.erp-gradient-warning {
+  background: var(--gradient-warning);
+}
+
+.erp-gradient-danger {
+  background: var(--gradient-danger);
+}
+
+.erp-gradient-table {
+  background: linear-gradient(135deg, #7489f2 0%, #875ccf 100%);
+}
+
+.erp-section-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.erp-kpi-orb {
+  backdrop-filter: blur(8px);
+}
+
+.erp-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-pill);
+  padding: 0.38rem 0.78rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.erp-badge--active {
+  background: rgba(34, 197, 94, 0.14);
+  color: #15803d;
+}
+
+.erp-badge--warning {
+  background: rgba(246, 191, 29, 0.18);
+  color: #a16207;
+}
+
+.erp-badge--danger {
+  background: rgba(255, 90, 97, 0.14);
+  color: #dc2626;
+}
+
+.erp-badge--info {
+  background: rgba(25, 138, 232, 0.14);
+  color: #0369a1;
+}
+
+.erp-badge--draft {
+  background: rgba(100, 116, 139, 0.14);
+  color: #475569;
+}
+
+.erp-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+}
+
+.erp-table th {
+  background: rgba(226, 232, 240, 0.68);
+  color: #334155;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.erp-table th,
+.erp-table td {
+  padding: 0.95rem 1rem;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.erp-table tbody tr:nth-child(even) {
+  background: rgba(248, 250, 252, 0.78);
+}
+
+.erp-table tbody tr:hover {
+  background: rgba(237, 242, 247, 0.96);
+}
+
+.erp-form-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.erp-form-input,
+.erp-form-select,
+.erp-form-textarea {
+  width: 100%;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 1rem;
+  background: rgba(248, 250, 252, 0.92);
+  color: #0f172a;
+  padding: 0.9rem 1rem;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+
+.erp-form-input:focus,
+.erp-form-select:focus,
+.erp-form-textarea:focus {
+  border-color: rgba(17, 117, 222, 0.45);
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(17, 117, 222, 0.08);
+}
+
+.erp-form-textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.erp-form-error {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #dc2626;
+}
+
+.erp-divider {
+  height: 1px;
+  width: 100%;
+  background: linear-gradient(90deg, rgba(148, 163, 184, 0), rgba(148, 163, 184, 0.34), rgba(148, 163, 184, 0));
+}
+
+.erp-description-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.erp-description-list dt {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.erp-description-list dd {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+}

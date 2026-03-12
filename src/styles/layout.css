@@ -1,0 +1,47 @@
+.erp-shell-backdrop {
+  background:
+    radial-gradient(circle at top left, rgba(25, 138, 232, 0.15), transparent 32%),
+    radial-gradient(circle at top right, rgba(122, 87, 209, 0.15), transparent 28%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0));
+}
+
+.erp-sidebar {
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.9)),
+    radial-gradient(circle at top, rgba(25, 138, 232, 0.06), transparent 45%);
+}
+
+.erp-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+.erp-soft-panel {
+  background: var(--color-surface);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  box-shadow: var(--shadow-soft);
+}
+
+.erp-sidebar-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(100, 116, 139, 0.35) transparent;
+}
+
+.erp-sidebar-scroll::-webkit-scrollbar,
+.erp-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.erp-sidebar-scroll::-webkit-scrollbar-thumb,
+.erp-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(100, 116, 139, 0.35);
+}
+
+.erp-sidebar-scroll::-webkit-scrollbar-track,
+.erp-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
